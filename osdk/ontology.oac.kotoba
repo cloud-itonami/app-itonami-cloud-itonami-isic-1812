@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1812
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityprintsupportservices.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1812")
+  (:iri-base "https://itonami.cloud/ns/community-print-support-services#")
+
+  (class :community-print-support-services/PrintSupportJob
+    (:extends [:kotoba/Resource])
+    (:implements [:community-print-support-services/DomainGovernedArtifact])
+    (:primary-key :community-print-support-services/entityId)
+    (:required [:community-print-support-services/entityId :community-print-support-services/jobCode :community-print-support-services/serviceCategory :community-print-support-services/originatingShopId :community-print-support-services/priorityLevel :community-print-support-services/status :community-print-support-services/submittedAt])
+    (:invariant "Every PrintSupportJob must be linked to exactly one PrintShopProfile and must have at least one ProcessPhysicsLog before status transitions")
+    (:meaning "governor"))
+
+  (class :community-print-support-services/EquipmentSafetyScope
+    (:extends [:kotoba/Resource])
+    (:implements [:community-print-support-services/DomainGovernedArtifact])
+    (:primary-key :community-print-support-services/entityId)
+    (:required [:community-print-support-services/entityId :community-print-support-services/equipmentId :community-print-support-services/safetyClassification :community-print-support-services/maxThroughputPerHour :community-print-support-services/lastInspectionAt :community-print-support-services/isCertified :community-print-support-services/hazardNotes])
+    (:invariant "An EquipmentSafetyScope cannot be certified unless the most recent inspection timestamp is within 90 days and isCertified is false prior to")
+    (:meaning "validator"))
+
+  (class :community-print-support-services/QualityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-print-support-services/DomainGovernedArtifact])
+    (:primary-key :community-print-support-services/entityId)
+    (:required [:community-print-support-services/entityId :community-print-support-services/jobId :community-print-support-services/defectCount :community-print-support-services/yieldRate :community-print-support-services/inspectorId :community-print-support-services/inspectedAt :community-print-support-services/isPassed])
+    (:invariant "A PrintSupportJob cannot transition to completed unless a linked QualityRecord exists with isPassed equal to true.")
+    (:meaning "gatekeeper"))
+
+  (class :community-print-support-services/PrintShopProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:community-print-support-services/DomainGovernedArtifact])
+    (:primary-key :community-print-support-services/entityId)
+    (:required [:community-print-support-services/entityId :community-print-support-services/shopName :community-print-support-services/serviceTypesRequested :community-print-support-services/annualVolumeEstimate :community-print-support-services/registrationDate :community-print-support-services/isActive])
+    (:invariant "No ProcessPhysicsLog may be created for a job unless the assigned OperatorCredential is not suspended and includes the relevant EquipmentSaf")
+    (:meaning "enforcer"))
+
+  (class :community-print-support-services/OperatorCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:community-print-support-services/DomainGovernedArtifact])
+    (:primary-key :community-print-support-services/entityId)
+    (:required [:community-print-support-services/entityId :community-print-support-services/operatorName :community-print-support-services/certificationLevel :community-print-support-services/authorizedEquipmentIds :community-print-support-services/certifiedAt :community-print-support-services/isSuspended])
+    (:invariant "A PrintShopProfile with isActive equal to false must not have any PrintSupportJob with status in received, queued, or in-progress.")
+    (:meaning "manager"))
+
+  (class :community-print-support-services/ProcessPhysicsLog
+    (:extends [:kotoba/Resource])
+    (:implements [:community-print-support-services/DomainGovernedArtifact])
+    (:primary-key :community-print-support-services/entityId)
+    (:required [:community-print-support-services/entityId :community-print-support-services/jobId :community-print-support-services/sensorReading :community-print-support-services/solverOutput :community-print-support-services/anomalyFlag :community-print-support-services/loggedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Robotics process-physics measurement log capturing sensor data, solver outputs, and anomaly flags from automated plate-making, proofing, or bindery operations."))
+
+  (relation :community-print-support-services/jobHasQualityRecord
+    (:from :community-print-support-services/PrintSupportJob)
+    (:to :community-print-support-services/QualityRecord)
+    (:foreign-key :community-print-support-services/entityId))
+
+  (relation :community-print-support-services/shopSubmitsJob
+    (:from :community-print-support-services/PrintShopProfile)
+    (:to :community-print-support-services/PrintSupportJob)
+    (:foreign-key :community-print-support-services/entityId))
+
+  (relation :community-print-support-services/operatorOperatesEquipment
+    (:from :community-print-support-services/OperatorCredential)
+    (:to :community-print-support-services/EquipmentSafetyScope)
+    (:foreign-key :community-print-support-services/entityId))
+
+  (relation :community-print-support-services/jobGeneratesPhysicsLog
+    (:from :community-print-support-services/PrintSupportJob)
+    (:to :community-print-support-services/ProcessPhysicsLog)
+    (:foreign-key :community-print-support-services/entityId))
+
+  (relation :community-print-support-services/equipmentScopeCoversJob
+    (:from :community-print-support-services/EquipmentSafetyScope)
+    (:to :community-print-support-services/PrintSupportJob)
+    (:foreign-key :community-print-support-services/entityId))
+
+  (action :community-print-support-services/register-print-shop
+    (:target :community-print-support-services/PrintShopProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new print shop profile when an external print shop onboards to the service platform."))
+
+  (action :community-print-support-services/submit-support-job
+    (:target :community-print-support-services/PrintSupportJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Accept a new pre-press or post-press service job from a registered print shop and set initial status to received."))
+
+  (action :community-print-support-services/certify-equipment-scope
+    (:target :community-print-support-services/EquipmentSafetyScope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an equipment safety scope as certified after passing robotics process-physics validation and inspection."))
+
+  (action :community-print-support-services/record-quality-inspection
+    (:target :community-print-support-services/QualityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the results of a quality inspection for a completed job, including defect count, yield rate, and pass/fail determination."))
+
+  (action :community-print-support-services/suspend-operator-credential
+    (:target :community-print-support-services/OperatorCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revoke an operator's authorization to run equipment, typically after a safety incident or certification lapse."))
+
+  (action :community-print-support-services/flag-physics-anomaly
+    (:target :community-print-support-services/ProcessPhysicsLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a process-physics log entry as anomalous to trigger operator review and potential job hold."))
+
+)
