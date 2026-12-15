@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-181-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1812",
+  "ontologySha256": "a2925e3bd7ed907850552660f20522b8b0a75ce33ae2898640e304bbb96aa9d9",
+  "ontologyMetadataSha256": "0a257e2ff9ae03f8e71417ff24e654c4d33919b573368edbaa776e27a5e6e785",
+  "sdkTreeSha256": "4ae60870dee672a95e3593a5f88a644666655808b7e717e9c1b2c10f8c3aff92",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7c1645057164a05c80f656c6cfc1bbcf49e46928185bde515aadbcf0bc8506f4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7e2407f433ae21b90d4bd21619ae5092a8b01261d8aceb1ac8268cdfa02ae23d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "caceb48cba78294783f5790a38973bbe3cbea2487ec8b4fec3c87394e1e50c87"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyEquipmentScope.ts",
+      "sha256": "e99d6b9b4ff4b2f4a172fa709113f79947e260296822d75b9b7c8918b3a1d25e"
+    },
+    {
+      "path": "sdk/ontology/actions/flagPhysicsAnomaly.ts",
+      "sha256": "a04400be99e031a42b542a46657b5e396081880cf5b5edcdb36e42463e212fb8"
+    },
+    {
+      "path": "sdk/ontology/actions/recordQualityInspection.ts",
+      "sha256": "d1213417cabdc159ac6f99f0f3badb6ac69f3a8bf1dd0a5c1796ce5f278899ab"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPrintShop.ts",
+      "sha256": "a30f1bc78735ee664ae6cb591f3dd6d58624cd112eaca16c0a0ad678128482cb"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSupportJob.ts",
+      "sha256": "9cdb56cbf7abddc6d310b53c85010be611d3dd75aaae2d3a2134099a17e39e6a"
+    },
+    {
+      "path": "sdk/ontology/actions/suspendOperatorCredential.ts",
+      "sha256": "5601093b504a5cbb841365a502f6c3b6d93c5995d36239cffd705110ae802498"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a87b491c3821a409ae7ac8f963e3add8fd00f5fbb05be8bd4dd71a2b6d87da3b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "887e71843b87e20071c6a49cea23cab450c2e18d5c48a3eecf0e3815323898f7"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentSafetyScope.ts",
+      "sha256": "79b475baedb1291aa7e69867917b0e678b7a365d714f7dd4b6716139243a1001"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorCredential.ts",
+      "sha256": "c516612d0a92909d706c6aae6347139255b40f2cbc8a30aced84770d193cd2bf"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintShopProfile.ts",
+      "sha256": "2cad697ff9f5c998244ec2eef3977bae7afcf16f8f47b160cbe8b866b45f73fe"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintSupportJob.ts",
+      "sha256": "e3d74785f02f3821ae162089178bfb9e543c83fac0e28e1c309c23ac6d459ef8"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessPhysicsLog.ts",
+      "sha256": "57318c28130a41c3949f615e56e7634888134a67d1d5271d72b1bc178cc9c9ac"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityRecord.ts",
+      "sha256": "17c61d1a391057eb2474dbfff6c96d5b31c45de22e0fef1162d41995724e932e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
