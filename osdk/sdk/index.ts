@@ -1,23 +1,16 @@
-export {
-  certifyEquipmentScope,
-  flagPhysicsAnomaly,
-  recordQualityInspection,
-  registerPrintShop,
-  submitSupportJob,
-  suspendOperatorCredential,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EquipmentSafetyScope,
-  OperatorCredential,
-  PrintShopProfile,
-  PrintSupportJob,
-  ProcessPhysicsLog,
-  QualityRecord,
+  RepositoryAnchor,
+  Isic1812ConceptNode,
+  Isic1812CrosswalkEdge,
+  Isic1812Receipt,
+  Isic1812SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
