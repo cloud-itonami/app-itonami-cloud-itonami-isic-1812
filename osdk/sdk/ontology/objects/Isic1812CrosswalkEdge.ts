@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QualityRecord } from './QualityRecord.js';
-import type { PrintShopProfile } from './PrintShopProfile.js';
-import type { ProcessPhysicsLog } from './ProcessPhysicsLog.js';
-import type { EquipmentSafetyScope } from './EquipmentSafetyScope.js';
+import type { Isic1812ConceptNode } from './Isic1812ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PrintSupportJob {
+export namespace Isic1812CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobCode'
-    | 'originatingShopId'
-    | 'priorityLevel'
-    | 'serviceCategory'
-    | 'status'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly equipmentScope: $SingleLinkAccessor<EquipmentSafetyScope>;
-    readonly originatingShop: $SingleLinkAccessor<PrintShopProfile>;
-    readonly physicsLogs: ProcessPhysicsLog.ObjectSet;
-    readonly qualityRecords: QualityRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1812ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace PrintSupportJob {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,39 +82,33 @@ export namespace PrintSupportJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobCode'
+     *   display name: 'MappingRelation'
      */
-    readonly jobCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginatingShopId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originatingShopId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCategory'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serviceCategory: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubmittedAt'
-     */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,35 +124,35 @@ export namespace PrintSupportJob {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PrintSupportJob, PrintSupportJob.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1812CrosswalkEdge, Isic1812CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrintSupportJob.Props = keyof PrintSupportJob.Props,
-  > = $Osdk.Instance<PrintSupportJob, OPTIONS, K>;
+    K extends keyof Isic1812CrosswalkEdge.Props = keyof Isic1812CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1812CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrintSupportJob.Props = keyof PrintSupportJob.Props,
+    K extends keyof Isic1812CrosswalkEdge.Props = keyof Isic1812CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PrintSupportJob extends $ObjectTypeDefinition {
+export interface Isic1812CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PrintSupportJob';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1812CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PrintSupportJob.ObjectSet;
-    props: PrintSupportJob.Props;
-    linksType: PrintSupportJob.Links;
-    strictProps: PrintSupportJob.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PrintSupportJob';
-    description: 'A discrete pre-press or post-press service job received from a print shop, tracking specification, scheduling, and completion status.';
-    displayName: 'Print Support Job';
+    objectSet: Isic1812CrosswalkEdge.ObjectSet;
+    props: Isic1812CrosswalkEdge.Props;
+    linksType: Isic1812CrosswalkEdge.Links;
+    strictProps: Isic1812CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1812CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1812 concepts to external registries.';
+    displayName: 'ISIC-1812 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,21 +160,30 @@ export interface PrintSupportJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      equipmentScope: $ObjectMetadata.Link<EquipmentSafetyScope, false>;
-      originatingShop: $ObjectMetadata.Link<PrintShopProfile, false>;
-      physicsLogs: $ObjectMetadata.Link<ProcessPhysicsLog, true>;
-      qualityRecords: $ObjectMetadata.Link<QualityRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1812ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface PrintSupportJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,39 +217,33 @@ export interface PrintSupportJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobCode'
+       *   display name: 'MappingRelation'
        */
-      jobCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginatingShopId'
+       *   display name: 'OntologyVerificationState'
        */
-      originatingShopId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCategory'
+       *   display name: 'TargetConceptCode'
        */
-      serviceCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubmittedAt'
-       */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +257,21 @@ export interface PrintSupportJob extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PrintSupportJob';
+    rid: 'ri.Isic1812CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PrintSupportJob = {
+export const Isic1812CrosswalkEdge = {
   type: 'object',
-  apiName: 'PrintSupportJob',
+  apiName: 'Isic1812CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PrintSupportJob',
+    rid: 'ri.Isic1812CrosswalkEdge',
   },
-} satisfies PrintSupportJob & { internalDoNotUseMetadata: { rid: string } } as PrintSupportJob;
+} satisfies Isic1812CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1812CrosswalkEdge;

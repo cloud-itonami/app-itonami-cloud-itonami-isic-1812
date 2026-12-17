@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrintSupportJob } from './PrintSupportJob.js';
+import type { Isic1812SchemeEntry } from './Isic1812SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcessPhysicsLog {
+export namespace Isic1812Receipt {
   export type PropertyKeys =
-    | 'anomalyFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'loggedAt'
-    | 'sensorReading'
-    | 'solverOutput'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly job: $SingleLinkAccessor<PrintSupportJob>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1812SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnomalyFlag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anomalyFlag: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace ProcessPhysicsLog {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace ProcessPhysicsLog {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SensorReading'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sensorReading: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SolverOutput'
+     *   display name: 'RootCid'
      */
-    readonly solverOutput: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ProcessPhysicsLog {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcessPhysicsLog, ProcessPhysicsLog.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1812Receipt, Isic1812Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessPhysicsLog.Props = keyof ProcessPhysicsLog.Props,
-  > = $Osdk.Instance<ProcessPhysicsLog, OPTIONS, K>;
+    K extends keyof Isic1812Receipt.Props = keyof Isic1812Receipt.Props,
+  > = $Osdk.Instance<Isic1812Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessPhysicsLog.Props = keyof ProcessPhysicsLog.Props,
+    K extends keyof Isic1812Receipt.Props = keyof Isic1812Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcessPhysicsLog extends $ObjectTypeDefinition {
+export interface Isic1812Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcessPhysicsLog';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1812Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcessPhysicsLog.ObjectSet;
-    props: ProcessPhysicsLog.Props;
-    linksType: ProcessPhysicsLog.Links;
-    strictProps: ProcessPhysicsLog.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProcessPhysicsLog';
-    description: 'Robotics process-physics measurement log capturing sensor data, solver outputs, and anomaly flags from automated plate-making, proofing, or bindery operations.';
-    displayName: 'Process Physics Log';
+    objectSet: Isic1812Receipt.ObjectSet;
+    props: Isic1812Receipt.Props;
+    linksType: Isic1812Receipt.Links;
+    strictProps: Isic1812Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1812Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1812.';
+    displayName: 'ISIC-1812 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface ProcessPhysicsLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      job: $ObjectMetadata.Link<PrintSupportJob, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1812SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnomalyFlag'
+       *   display name: 'CanonicalTargetId'
        */
-      anomalyFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface ProcessPhysicsLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface ProcessPhysicsLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'ReceiptId'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorReading'
+       *   display name: 'RepositoryAnchorId'
        */
-      sensorReading: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolverOutput'
+       *   display name: 'RootCid'
        */
-      solverOutput: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ProcessPhysicsLog extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcessPhysicsLog';
+    rid: 'ri.Isic1812Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcessPhysicsLog = {
+export const Isic1812Receipt = {
   type: 'object',
-  apiName: 'ProcessPhysicsLog',
+  apiName: 'Isic1812Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcessPhysicsLog',
+    rid: 'ri.Isic1812Receipt',
   },
-} satisfies ProcessPhysicsLog & { internalDoNotUseMetadata: { rid: string } } as ProcessPhysicsLog;
+} satisfies Isic1812Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1812Receipt;
